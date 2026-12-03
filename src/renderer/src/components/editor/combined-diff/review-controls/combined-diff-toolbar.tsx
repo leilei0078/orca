@@ -56,6 +56,7 @@ export function CombinedDiffToolbar({
   isCommitMode,
   onOpenAlternateDiff,
   onShowFileTree,
+  reviewedCount,
   sectionCount,
   setAllSectionsCollapsed,
   sideBySide,
@@ -79,6 +80,7 @@ export function CombinedDiffToolbar({
   isCommitMode: boolean
   onOpenAlternateDiff: () => void
   onShowFileTree: () => void
+  reviewedCount?: number
   sectionCount: number
   setAllSectionsCollapsed: (collapsed: boolean) => void
   sideBySide: boolean
@@ -127,6 +129,14 @@ export function CombinedDiffToolbar({
         <span className="min-w-0 truncate text-xs text-muted-foreground" title={summary}>
           {summary}
         </span>
+        {hasSections && reviewedCount !== undefined && (
+          <span role="status" className="shrink-0 tabular-nums text-xs text-muted-foreground">
+            {t('forklaneReview.progress', '{{reviewed}}/{{total}} reviewed', {
+              reviewed: reviewedCount,
+              total: sectionCount
+            })}
+          </span>
+        )}
         <SendNotesSlot className="ml-1">
           <DiffNotesSendMenu
             owner={commentOwner}

@@ -1,4 +1,10 @@
 {
+  "forklaneReview": {
+    "fileReviewed": "已审阅 {{path}}",
+    "markUnreviewed": "取消审阅标记",
+    "markReviewed": "标为已审阅",
+    "progress": "已审阅 {{reviewed}}/{{total}}"
+  },
   "agentLaunch": {
     "connectSsh": "连接到此工作区的 SSH 主机，然后重试",
     "sshUnavailable": "此 SSH 主机无法启动终端会话。请在工作区中打开终端，并在那里启动智能体",

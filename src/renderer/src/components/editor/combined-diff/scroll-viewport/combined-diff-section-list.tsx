@@ -13,6 +13,7 @@ import { diffSectionPreviewTarget } from '../../diff/sections/diff-section-previ
 import type { DiffSection } from '../../diff/sections/diff-section-types'
 import type { CombinedDiffScrollThumb } from './use-combined-diff-scrollbar'
 import { useTranslate } from '@/i18n/use-translate'
+import { CombinedDiffFileReviewButton } from '../review-controls/combined-diff-file-review'
 
 export function CombinedDiffSectionList({
   activeGroupId,
@@ -20,6 +21,7 @@ export function CombinedDiffSectionList({
   commentOwner,
   diffCommentsForWorktree,
   file,
+  fileReview,
   handleSectionSaveRef,
   isAllMode,
   isBranchMode,
@@ -49,6 +51,10 @@ export function CombinedDiffSectionList({
   commentOwner: DiffCommentOwner | null
   diffCommentsForWorktree: DiffComment[]
   file: OpenFile
+  fileReview: {
+    isReviewed: (section: DiffSection) => boolean
+    toggleReviewed: (section: DiffSection) => void
+  }
   handleSectionSaveRef: DiffSectionItemProps['handleSectionSaveRef']
   isAllMode: boolean
   isBranchMode: boolean
@@ -149,17 +155,26 @@ export function CombinedDiffSectionList({
                   handleSectionSaveRef={handleSectionSaveRef}
                   renderHeaderTrailingContent={(section) => {
                     const fileNoteCount = commentCountByFilePath.get(section.path) ?? 0
-                    return fileNoteCount > 0 ? (
-                      <DiffNotesSendMenu
-                        owner={commentOwner}
-                        worktreeId={file.worktreeId}
-                        groupId={activeGroupId ?? file.worktreeId}
-                        comments={diffCommentsForWorktree}
-                        filePath={section.path}
-                        showFileScope
-                        triggerClassName="p-0.5 can-hover:opacity-0 group-hover:opacity-100"
-                      />
-                    ) : null
+                    return (
+                      <>
+                        {fileNoteCount > 0 && (
+                          <DiffNotesSendMenu
+                            owner={commentOwner}
+                            worktreeId={file.worktreeId}
+                            groupId={activeGroupId ?? file.worktreeId}
+                            comments={diffCommentsForWorktree}
+                            filePath={section.path}
+                            showFileScope
+                            triggerClassName="p-0.5 can-hover:opacity-0 group-hover:opacity-100"
+                          />
+                        )}
+                        <CombinedDiffFileReviewButton
+                          section={section}
+                          reviewed={fileReview.isReviewed(section)}
+                          onToggle={fileReview.toggleReviewed}
+                        />
+                      </>
+                    )
                   }}
                 />
               </div>

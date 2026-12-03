@@ -1,4 +1,10 @@
 {
+  "forklaneReview": {
+    "fileReviewed": "Reviewed: {{path}}",
+    "markUnreviewed": "Mark as unreviewed",
+    "markReviewed": "Mark as reviewed",
+    "progress": "{{reviewed}}/{{total}} reviewed"
+  },
   "agentLaunch": {
     "connectSsh": "Connect to this workspace’s SSH host, then try again.",
     "sshUnavailable": "Terminal launch is unavailable on this SSH host. Open a terminal in the workspace and start the agent there.",

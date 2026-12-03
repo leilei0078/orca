@@ -31,6 +31,7 @@ import { CombinedDiffFileTree } from './browse-files/combined-diff-file-tree'
 import { useCombinedDiffTreeNavigation } from './browse-files/use-combined-diff-tree-navigation'
 import { CombinedDiffCommitHeader } from './review-controls/combined-diff-commit-header'
 import { CombinedDiffToolbar } from './review-controls/combined-diff-toolbar'
+import { useCombinedDiffFileReview } from './review-controls/use-combined-diff-file-review'
 import {
   CombinedDiffNoChangesEmptyState,
   CombinedDiffSkippedConflictNotice,
@@ -73,6 +74,7 @@ export default function CombinedDiffViewer({
   const isDark = useDocumentDarkTheme()
 
   const [sections, setSections] = useState<DiffSection[]>([])
+  const fileReview = useCombinedDiffFileReview(sections)
   const [sectionHeights, setSectionHeights] = useState<Record<number, number>>({})
   const [generation, setGeneration] = useState(0)
   // Why: a browser scroll clamp must re-pin the restore without being recorded as user intent.
@@ -304,6 +306,7 @@ export default function CombinedDiffViewer({
       isCommitMode={entrySet.isCommitMode}
       onOpenAlternateDiff={openAlternateDiff}
       onShowFileTree={() => preferences.setFileTreeCollapsed(false)}
+      reviewedCount={fileReview.reviewedCount}
       sectionCount={sections.length}
       setAllSectionsCollapsed={preferences.setAllSectionsCollapsed}
       sideBySide={preferences.sideBySide}
@@ -361,6 +364,7 @@ export default function CombinedDiffViewer({
           commentOwner={notesView.owner}
           diffCommentsForWorktree={notesView.comments}
           file={file}
+          fileReview={fileReview}
           handleSectionSaveRef={handleSectionSaveRef}
           isAllMode={entrySet.isAllMode}
           isBranchMode={entrySet.isBranchMode}
